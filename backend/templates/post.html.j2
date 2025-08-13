@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ title }}</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Apple SD Gothic Neo, Noto Sans KR, sans-serif;
+      line-height: 1.7;
+      margin: 0;
+      padding: 24px;
+    }
+    h1 { margin: 0 0 12px; }
+    h2 { margin: 28px 0 12px; }
+    h3 { margin: 22px 0 10px; }
+    ul { margin: 0 0 16px 20px; }
+    hr { margin: 24px 0; border: none; border-top: 1px solid #eee; }
+    .tags { margin-top: 8px; }
+    .tags b { margin-right: 8px; }
+  </style>
+</head>
+<body>
+  <!-- 제목 -->
+  <h1>{{ title }}</h1>
+
+  <!-- 본문 블록 -->
+  {% for block in blocks %}
+    {% if block.type == 'h2' %}
+      <h2>{{ block.text }}</h2>
+    {% elif block.type == 'h3' %}
+      <h3>{{ block.text }}</h3>
+    {% elif block.type == 'para' %}
+      <p>{{ block.text }}</p>
+    {% elif block.type == 'list' %}
+      <ul>
+        {% for li in block["items"] %}
+          <li>{{ li }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endfor %}
+
+  <hr>
+  <!-- 태그 -->
+  <p class="tags"><b>태그:</b> {% for t in tags %}#{{ t }} {% endfor %}</p>
+</body>
+</html>
+
